@@ -128,6 +128,10 @@ body.lock{overflow:hidden}
 .drop .di{width:38px;height:38px;margin:0 auto 8px;border-radius:50%;background:var(--soft);color:var(--a);display:grid;place-items:center;font-size:1.4rem;font-weight:400;line-height:1}
 .empty{padding-top:56px}
 input[type=range]{padding:0;accent-color:#4F46E5;min-height:28px;background:transparent;border:none;box-shadow:none}
+.ba{display:flex;gap:6px;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--bd);font-weight:600;color:var(--a);background:var(--soft);text-decoration:none;flex:1}
+.vp video{width:100%;display:block;margin:10px auto;border-radius:12px;background:#0F172A}
+.tip ol{margin:6px 0 0 18px}
 </style>
 </head>
 <body data-m="1" class="lock">
@@ -322,13 +326,14 @@ function local(f){
   ].join("\n§§\n");
   var SBR=sbuild(f,name,aud,C);return{flow:flow,story:story,desc:desc,cap:cap,sb:SBR.sb,vid:SBR.vid};
 }
-function ai(f,key){
+function ai(f,key){return ai1(f,key,"gemini-2.5-flash").catch(function(){return ai1(f,key,"gemini-2.0-flash")})}
+function ai1(f,key,mdl){
   var words=slugWords(f.url).join(" ");
   var prompt="Anda adalah copywriter & sutradara iklan video. Buat aset iklan untuk produk.\nLink: "+f.url+"\nKata kunci slug: "+words+"\nNama: "+(f.nm||"-")+"\nKategori: "+f.cat+"\nTarget: "+(f.aud||"umum")+"\nGaya visual: "+f.sty+"\nRasio: "+f.ar+
   "\nGaya: bahasa Indonesia santai dan natural seperti ngobrol (gaya UGC), hook kuat di 3 detik pertama, hindari kata kaku serta klaim atau diskon palsu. Field cap berisi 3 caption dipisahkan oleh satu baris yang hanya berisi §§: TikTok (singkat, punchy), Instagram (storytelling + ajakan simpan/kirim/komentar), Facebook (percakapan, ajak komentar). Kembalikan HANYA JSON valid tanpa markdown dengan struktur: {\"flow\":[3 string prompt Google Flow/Veo bahasa Inggris: Scene 1 Hook, Scene 2 Showcase, Scene 3 CTA; tiap prompt memuat kamera, pencahayaan, mood, rasio],\"story\":[4 objek {\"t\":\"waktu\",\"v\":\"visual\",\"o\":\"teks overlay\",\"vo\":\"naskah voiceover\"} untuk 0-3 hook, 3-10 masalah, 10-22 solusi, 22-30 CTA, bahasa Indonesia],\"desc\":\"deskripsi jualan Winme bahasa Indonesia: headline, manfaat, cocok untuk, ajakan beli\",\"cap\":\"caption TikTok/IG/FB bahasa Indonesia lengkap hashtag\"}";
   var parts=[{text:prompt+(PH?"\nFOTO PRODUK TERLAMPIR: analisis foto ini dan deskripsikan produk APA ADANYA (bentuk, warna, bahan, elemen visual). Semua prompt Flow wajib menyebut bahwa produk harus identik dengan gambar referensi; jangan mengarang fitur, teks, atau logo yang tidak terlihat. Selaraskan warna dan pencahayaan adegan dengan produk agar realistis dan natural.":"")}];
   if(PH)parts.push({inline_data:{mime_type:"image/jpeg",data:PH.b64}});
-  return fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+encodeURIComponent(key),{
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+mdl+":generateContent?key="+encodeURIComponent(key),{
     method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({contents:[{parts:parts}],generationConfig:{responseMimeType:"application/json"}})
   }).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
@@ -466,7 +471,7 @@ function cp(i){
 function fb(t,cb){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);cb()}
 var tt;
 function toast(m){var e=$("toast");e.textContent=m;e.classList.add("sh");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("sh")},1800)}
-function cb(t){copies.push(t);return '<button type="button" data-c="'+(copies.length-1)+'">Copy Teks</button>'}
+function cb(t){copies.push(t);var i=copies.length-1;return '<span class="ba"><button type="button" data-c="'+i+'">Copy Teks</button>'+(/Camera:|COLLAGE|commercial video/.test(t)?'<button type="button" data-f="'+i+'">Salin &amp; Buka Google Flow</button>':'')+'</span>'}
 var GN={
 insp:{n:"Inspiratif",hook:"Ada hari-hari ketika kita ingin menyerah. {c} pernah ada di titik itu.",twist:"Lalu satu hal kecil mengubah cara {c} melihat semuanya.",moral:"Ingat, langkah kecil yang konsisten selalu membawa kita lebih jauh dari yang kita kira.",mood:"warm, hopeful, golden-hour light, soft cinematic tone"},
 edu:{n:"Edukasi",hook:"Banyak orang tidak sadar soal ini, termasuk {c} di awal cerita ini.",twist:"Sampai {c} menemukan cara yang ternyata jauh lebih sederhana.",moral:"Intinya sederhana: pahami dulu, jalani pelan-pelan, dan hasilnya akan mengikuti.",mood:"bright, clean, clear explanatory visuals, friendly tone"},
@@ -519,9 +524,112 @@ function render4(R,note){
   h+='<div class="pn on" data-p="4">'+blk("Script Cerita ("+R.dur+" detik)",R.script,0)+'</div>';
   h+='<div class="pn" data-p="5"><div class="tip">Google Flow membuat klip sekitar 8 detik. Buat satu klip per prompt secara berurutan, lalu sambung di editor video. Gunakan gambar tokoh yang sama sebagai referensi agar wajah dan pakaian konsisten.</div>'+blk("Semua Prompt ("+R.clips.length+" klip, salin sekaligus)",R.clips.join("\n\n"),0)+R.clips.map(function(c,i){return blk("Klip "+(i+1),c,i+1)}).join("")+'</div>';
   h+='<div class="pn" data-p="6">'+capBlocks(R.cap)+'</div>';
-  $("out").innerHTML=h;
+  $("out").innerHTML=h;addVid(R);
 }
 $("std").addEventListener("input",function(){$("stdv").textContent=this.value+" detik"});
+var VT=0,VID={};
+var SP={pixar:["#7C3AED","#F472B6"],real:["#0F172A","#475569"],mini:["#F1F5F9","#CBD5E1"],motion:["#4F46E5","#06B6D4"],cozy:["#92400E","#FBBF24"]};
+var GP={insp:["#B45309","#FCD34D"],edu:["#0369A1","#7DD3FC"],humor:["#DB2777","#FDE047"],fam:["#9A3412","#FDBA74"],mys:["#020617","#1E3A8A"],kid:["#7C3AED","#F9A8D4"],soft:["#4F46E5","#A78BFA"]};
+function flowOpen(i){
+  cp(i);var w=null;
+  try{w=window.open("https://labs.google/fx/tools/flow","_blank")}catch(e){}
+  if(w){try{w.opener=null}catch(e){}toast("Prompt tersalin, Google Flow dibuka")}
+  else toast("Prompt tersalin. Pop-up diblokir, buka labs.google/fx/tools/flow secara manual")
+}
+function mkAudio(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  try{
+    var ac=new AC(),d=ac.createMediaStreamDestination(),g=ac.createGain(),n=ac.currentTime;
+    g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.1,n+1);g.gain.setTargetAtTime(.0001,n+7,.3);g.connect(d);
+    [[261.63,349.23],[329.63,440],[392,523.25]].forEach(function(q){var o=ac.createOscillator();o.type="sine";o.frequency.setValueAtTime(q[0],n);o.frequency.setValueAtTime(q[1],n+4);o.connect(g);o.start();o.stop(n+8.5)});
+    if(ac.resume)ac.resume();
+    return{ac:ac,dest:d};
+  }catch(e){return null}
+}
+function vidTexts(R,f){
+  var ttl=M===4?f.stt:(f.nm||tc(slugWords(f.url).join(" "))||"Produk Pilihan"),tx=[];
+  if(M===4&&R.script){var nl=R.script.split("\n").filter(function(l){return l.indexOf("Narasi: ")===0}).map(function(l){return l.slice(8).split(". ")[0]});tx=[nl[0],nl[2],nl[5],nl[7]]}
+  else if(R.story)tx=R.story.map(function(q){return q.o});
+  tx=tx.filter(Boolean);if(!tx.length)tx=[ttl];
+  return{ttl:ttl||"",tx:tx};
+}
+function vwrap(x,t,cx,y,mw,lh){
+  var w=String(t).split(" "),l="",ls=[];
+  w.forEach(function(q){var z=l?l+" "+q:q;if(x.measureText(z).width>mw&&l){ls.push(l);l=q}else l=z});
+  ls.push(l);ls=ls.slice(0,5);
+  ls.forEach(function(q,i){x.fillText(q,cx,y+(i-(ls.length-1)/2)*lh)});
+}
+function vidDraw(x,W,H,e,P,img,T,dark,dur){
+  var k=e/dur,g=x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,P[0]);g.addColorStop(1,P[1]);x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(img){
+    var sc=Math.max(W/img.width,H/img.height)*(1+.15*k),w=img.width*sc,h=img.height*sc;
+    x.drawImage(img,(W-w)/2-k*W*.04,(H-h)/2,w,h);
+    var o=x.createLinearGradient(0,H*.5,0,H);o.addColorStop(0,"rgba(0,0,0,0)");o.addColorStop(1,"rgba(0,0,0,.72)");x.fillStyle=o;x.fillRect(0,0,W,H);
+    var u=x.createLinearGradient(0,0,0,H*.2);u.addColorStop(0,"rgba(0,0,0,.5)");u.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=u;x.fillRect(0,0,W,H);
+  }else{
+    x.fillStyle="rgba(255,255,255,.16)";
+    for(var i=0;i<3;i++){x.beginPath();x.arc(W*(.2+.3*i)+Math.sin(e/900+i)*20,H*(.3+.2*i)+Math.cos(e/1100+i)*20,Math.min(W,H)*.22,0,6.283);x.fill()}
+  }
+  x.fillStyle=dark&&!img?"#0F172A":"#fff";x.textAlign="center";x.textBaseline="middle";
+  x.font="700 "+Math.round(W*.045)+"px sans-serif";vwrap(x,T.ttl,W/2,H*.08,W*.9,Math.round(W*.055));
+  var n=T.tx.length,sl=dur/n,j=Math.min(n-1,Math.floor(e/sl)),le=e-j*sl;
+  x.globalAlpha=Math.max(0,Math.min(1,le/350,(sl-le)/350));
+  x.font="700 "+Math.round(W*.07)+"px sans-serif";vwrap(x,T.tx[j],W/2,H*.74,W*.84,Math.round(W*.085));
+  x.globalAlpha=1;
+}
+function vidShow(v){
+  var vv=$("vv"),dl=$("vdl");if(!vv)return;
+  vv.src=v.u;vv.hidden=false;dl.href=v.u;dl.download="video-iklan."+v.ext;dl.textContent="Download Video (."+v.ext+")";dl.hidden=false;
+  $("vst").textContent="Video siap. Putar di bawah atau unduh."+(v.ext==="mp4"?" Browser Anda menghasilkan format MP4.":"");
+}
+function vidRender(R){
+  if(!$("vp"))return;
+  var st=$("vst"),vv=$("vv"),dl=$("vdl"),my=++VT,f=gather(),W=f.ar==="16:9"?640:360,H=f.ar==="16:9"?360:640;
+  vv.style.maxWidth=W>H?"100%":"360px";vv.hidden=true;dl.hidden=true;
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){st.textContent="Browser ini belum mendukung perekaman video otomatis. Gunakan Chrome, Edge, atau Firefox terbaru.";return}
+  var mt=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0]||"";
+  var ext=/mp4/.test(mt)?"mp4":"webm";
+  st.textContent="Merender video...";
+  var mi=$("mimg"),src=(PH&&PH.data)||(mi&&mi.getAttribute("src"))||"";
+  var run=function(img){
+    if(my!==VT||!$("vp"))return;
+    var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var x=cv.getContext("2d"),T=vidTexts(R,f),P=(M===4?GP[f.stg]:SP[f.sty])||SP.pixar,dark=M!==4&&f.sty==="mini",dur=8000,ch=[],au=$("vmu").checked?mkAudio():null,rec;
+    try{
+      var cs=cv.captureStream(30);
+      if(au)au.dest.stream.getAudioTracks().forEach(function(t){cs.addTrack(t)});
+      rec=new MediaRecorder(cs,mt?{mimeType:mt}:undefined);
+    }catch(err){st.textContent="Gagal memulai perekaman video: "+err.message;return}
+    rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)ch.push(ev.data)};
+    rec.onstop=function(){
+      if(au)try{au.ac.close()}catch(e){}
+      if(my!==VT||!$("vp"))return;
+      var u=URL.createObjectURL(new Blob(ch,{type:rec.mimeType||mt||"video/webm"}));
+      if(VID[M]&&VID[M].u)URL.revokeObjectURL(VID[M].u);
+      VID[M]={R:R,u:u,ext:ext};vidShow(VID[M]);
+    };
+    rec.start(250);var t0=null;
+    (function fr(ts){
+      if(my!==VT){try{rec.stop()}catch(e){}return}
+      if(t0===null)t0=ts;
+      var e=Math.min(dur,ts-t0);vidDraw(x,W,H,e,P,img,T,dark,dur);
+      st.textContent="Merender video... "+Math.round(e/dur*100)+"% (jangan pindah tab)";
+      if(e<dur)requestAnimationFrame(fr);else rec.stop();
+    })(performance.now());
+  };
+  if(src){var im=new Image();im.onload=function(){run(im)};im.onerror=function(){run(null)};im.src=src}else run(null);
+}
+function addVid(R){
+  var h="";
+  if(M!==3)h+='<div class="blk vp" id="vp"><div class="bh"><b>Video Otomatis di Beranda</b></div><div class="hint" id="vst">Menyiapkan render...</div><video id="vv" controls playsinline hidden></video><label class="rm"><input type="checkbox" id="vmu" checked> Musik latar sintetis (matikan jika ingin tanpa suara)</label><div class="row"><button id="vrr" type="button">Render Ulang Video</button><a class="dl" id="vdl" hidden>Download Video (.webm)</a></div></div>';
+  h+='<div class="tip"><b>Alur ke Google Flow</b><ol><li>Klik "Salin &amp; Buka Google Flow" pada prompt yang ingin dipakai.</li><li>Di Flow, tempel prompt. Untuk produk atau tokoh yang konsisten, pilih mode Ingredients to Video atau Frames to Video dan unggah foto referensi produk atau model.</li><li>Buat klip satu per satu secara berurutan, lalu gabungkan di editor Flow atau aplikasi video.</li></ol></div>';
+  $("out").insertAdjacentHTML("beforeend",h);
+  if(M===3)return;
+  $("vrr").addEventListener("click",function(){vidRender(R)});
+  var v=VID[M];
+  if(v&&v.R===R)vidShow(v);else vidRender(R);
+}
 function capBlocks(c){
   var a=String(c||"").split("\n§§\n"),L=a.length===3?["TikTok","Instagram Reels","Facebook Reels"]:["TikTok / IG Reels / FB"];
   return a.map(function(t,i){return '<div class="blk"><div class="bh"><b><em class="bd">'+(i+1)+'</em>Caption '+L[i]+'</b>'+cb(t)+'</div><div class="txt">'+esc(t)+'</div></div>'}).join("");
@@ -536,10 +644,10 @@ function render(R,note){if(M===4)return render4(R,note);
   h+='<div class="pn" data-p="1"><div class="bh" style="margin-bottom:10px"><b>Script 30 Detik (Hook - Problem - Solution - CTA)</b>'+cb(all)+'</div><div class="tw"><table class="st"><tr class="th"><th>Waktu</th><th>Visual di Layar</th><th>Teks Overlay</th><th>Naskah Voiceover</th></tr>'+R.story.map(function(s){return '<tr><td data-l="Waktu">'+esc(s.t)+'</td><td data-l="Visual di Layar">'+esc(s.v)+'</td><td data-l="Teks Overlay">'+esc(s.o)+'</td><td data-l="Naskah Voiceover">'+esc(s.vo)+'</td></tr>'}).join("")+'</table></div></div>';
   h+='<div class="pn" data-p="2"><div class="blk"><div class="bh"><b>Deskripsi Jualan</b>'+cb(R.desc)+'</div><div class="txt">'+esc(R.desc)+'</div></div>'+capBlocks(R.cap)+'</div>';
   if(R.sb){h+='<div class="pn" data-p="3"><div class="tip" style="background:#EEF2FF;border-color:#C7D2FE;color:#3730A3">Tempel <b>Prompt Storyboard</b> di Gemini/Imagen sambil mengunggah foto model dan foto produk. Lalu pakai gambar kolase hasilnya bersama <b>Prompt Generate Video</b> di Google Flow.</div><div class="blk"><div class="bh"><b><em class="bd">1</em>Prompt Storyboard (9:16, 6 Panel)</b>'+cb(R.sb)+'</div><div class="txt">'+esc(R.sb)+'</div></div><div class="blk"><div class="bh"><b><em class="bd">2</em>Prompt Generate Video</b>'+cb(R.vid)+'</div><div class="txt">'+esc(R.vid)+'</div></div></div>'}else{h+='<div class="pn" data-p="3"><div class="empty">Storyboard tidak tersedia untuk riwayat lama. Silakan generate ulang.</div></div>'}
-  $("out").innerHTML=h;[].forEach.call($("out").querySelectorAll(".pn"),function(p){p.classList.toggle("on",({1:"0",2:"0",3:"3"})[M].indexOf(p.getAttribute("data-p"))>=0)});
+  $("out").innerHTML=h;[].forEach.call($("out").querySelectorAll(".pn"),function(p){p.classList.toggle("on",({1:"0",2:"0",3:"3"})[M].indexOf(p.getAttribute("data-p"))>=0)});addVid(R);
 }
 $("out").addEventListener("click",function(e){
-  var c=e.target.closest("[data-c]");if(c){cp(+c.getAttribute("data-c"));c.classList.add("ok");c.textContent="Tersalin";setTimeout(function(){c.classList.remove("ok");c.textContent="Copy Teks"},1600);return}
+  var fb=e.target.closest("[data-f]");if(fb){flowOpen(+fb.getAttribute("data-f"));return}var c=e.target.closest("[data-c]");if(c){cp(+c.getAttribute("data-c"));c.classList.add("ok");c.textContent="Tersalin";setTimeout(function(){c.classList.remove("ok");c.textContent="Copy Teks"},1600);return}
   var t=e.target.closest("[data-t]");if(!t)return;
   var n=t.getAttribute("data-t");
   [].forEach.call($("out").querySelectorAll(".tab"),function(b){b.classList.toggle("on",b===t)});
