@@ -215,7 +215,7 @@ input[type=range]{padding:0;accent-color:#4F46E5;min-height:28px;background:tran
     <label for="stg">Genre Cerita</label><select id="stg"><option value="insp">Inspiratif</option><option value="edu">Edukasi</option><option value="humor">Humor</option><option value="fam">Drama Keluarga</option><option value="mys">Misteri</option><option value="kid">Dongeng Anak</option><option value="soft">Soft-sell Produk</option></select>
     <label for="stc">Tokoh Utama (opsional)</label><input id="stc" type="text" placeholder="Contoh: Rani, ibu muda 28 tahun">
     <label for="std">Durasi Cerita: <b id="stdv">90 detik</b></label><input id="std" type="range" min="60" max="180" step="15" value="90">
-    <div class="hint">Minimal 60 detik, maksimal 3 menit. Prompt dibuat per klip 8 detik untuk Google Flow. Isi Nama Produk di atas bila ingin menyisipkan produk (genre Soft-sell).</div>
+    <div class="hint">Minimal 60 detik, maksimal 3 menit. Prompt dibuat per klip 10 detik untuk Google Flow. Isi Nama Produk di atas bila ingin menyisipkan produk (genre Soft-sell).</div>
   </div>
   <details>
     <summary>Mode AI Eksternal (Opsional)</summary>
@@ -283,7 +283,7 @@ function local(f){
   var link=f.url||"link di bio";
   var REF=PH?" REFERENCE IMAGE: use the uploaded product photo as the exact reference (Flow: Ingredients to Video / Frames to Video). Keep the product's shape, proportions, colors ("+PH.colors.join(", ")+") and any visible branding identical to the photo ("+PH.orient+" composition"+(PH.bg?", "+PH.bg:"")+"); do not invent features, buttons, or text that are not in the photo. Match the scene palette and lighting to the product colors for a natural, realistic look.":"";
   var tail="Aspect ratio: "+f.ar+" ("+orient+"). Camera: "; 
-  function P(scene,body){return scene+"\n"+body+"\nCamera: "+S.cam+". Lighting: "+S.lit+". Mood: "+S.mood+". Aspect ratio: "+f.ar+" ("+orient+"). Duration: 8 seconds. Realism: natural unstaged UGC feel, authentic micro-expressions, subtle handheld sway, true-to-life skin and material textures, smooth physically-accurate motion with gentle motion blur, no stiff posing, no uncanny faces; end on a movement that flows naturally into the next scene. Style: "+S.d+"."+REF+" No watermark, no distorted text, no extra logos."}
+  function P(scene,body){return scene+"\n"+body+"\nCamera: "+S.cam+". Lighting: "+S.lit+". Mood: "+S.mood+". Aspect ratio: "+f.ar+" ("+orient+"). Duration: 10 seconds. Realism: natural unstaged UGC feel, authentic micro-expressions, subtle handheld sway, true-to-life skin and material textures, smooth physically-accurate motion with gentle motion blur, no stiff posing, no uncanny faces; end on a movement that flows naturally into the next scene. Style: "+S.d+"."+REF+" No watermark, no distorted text, no extra logos."}
   var flow=[
     P("SCENE 1 - HOOK VISUAL","Opening shot of a person representing the audience ("+audEn+") visibly "+C.prob+", close-up on their face and a messy desk, then a sudden spark of curiosity as a phone lights up with the product \""+name+"\"."),
     P("SCENE 2 - PRODUCT SHOWCASE / DEMO","Hero shot of "+C.obj+". Product name \""+name+"\" is the focus. The person is "+C.act+", with quick cutaways highlighting key benefits and satisfying details."),
@@ -459,7 +459,7 @@ function sbuild(f,name,aud,C){
 "11. LIGHTING DIRECTION: "+M.l+". Realistic shadows, natural skin highlights, and accurate reflections on product surfaces.",
 "12. ADVERTISING TYPOGRAPHY: Preserve only the authentic original logo/label visible on the product reference without inventing any fake brand names. Include a concise, high-converting promotional Call-to-Action (CTA) badge or clean editorial text tailored to "+q+" (such as \"SHOP NOW\", \"DISCOVER MORE\", or \""+A.c+"\") placed cleanly in Panel 06 (Closing Hero Shot). Clean modern sans-serif or luxury serif typography, small scale, never obscuring the model or product. Do NOT invent fake discounts, prices, or unverified claims.",
 "13. STRICT QUALITY & CONTINUITY GUARDRAILS: Photorealistic commercial photography, realistic human anatomy and natural hands, single authentic product per panel (no duplicate floating products), no AI artifacts, no plastic skin, unified campaign look."].join("\n");
-  var vid="Cinematic 9:16 vertical commercial video sequence (8-12 seconds, 24fps, photorealistic live-action) bringing the 6-panel "+q+" storyboard to life with seamless visual continuity, exact model facial consistency, and exact product fidelity. Set in a cohesive "+tq+" environment under "+M.n+" atmosphere ("+M.l+"), using AI-adapted dynamic camera angles and transitions tailored specifically to the advertising narrative, the sequence flows smoothly through six connected visual beats: (1) Opening Hook: smooth push-in on the model presenting the product aligned with "+q+"; (2) Product Reveal: gentle lateral dolly revealing the model and product within the "+tq+" setting; (3) Macro Detail: silky rack-focus close-up gliding across the product's authentic texture, material, and label; (4) Natural Interaction: intimate medium shot of the model authentically demonstrating or interacting with the product; (5) Dynamic Perspective Shift: fluid orbital/editorial camera movement adding visual momentum; (6) Closing Hero Shot: stabilized cinematic hero frame uniting model and product with a persuasive visual Call-to-Action closing tailored to "+q+" and refined "+M.p+" color grading.";
+  var vid="Cinematic 9:16 vertical commercial video sequence (10 seconds, 24fps, photorealistic live-action) bringing the 6-panel "+q+" storyboard to life with seamless visual continuity, exact model facial consistency, and exact product fidelity. Set in a cohesive "+tq+" environment under "+M.n+" atmosphere ("+M.l+"), using AI-adapted dynamic camera angles and transitions tailored specifically to the advertising narrative, the sequence flows smoothly through six connected visual beats: (1) Opening Hook: smooth push-in on the model presenting the product aligned with "+q+"; (2) Product Reveal: gentle lateral dolly revealing the model and product within the "+tq+" setting; (3) Macro Detail: silky rack-focus close-up gliding across the product's authentic texture, material, and label; (4) Natural Interaction: intimate medium shot of the model authentically demonstrating or interacting with the product; (5) Dynamic Perspective Shift: fluid orbital/editorial camera movement adding visual momentum; (6) Closing Hero Shot: stabilized cinematic hero frame uniting model and product with a persuasive visual Call-to-Action closing tailored to "+q+" and refined "+M.p+" color grading.";
   return{sb:sb,vid:vid};
 }
 var SK='<div class="sk"><div></div><div></div><div></div><div></div></div>';var copies=[];
@@ -501,9 +501,9 @@ function story4(f){
     lines.push("["+mm(T)+" - "+mm(T+d)+"] BABAK "+(i+1)+": "+b[0].toUpperCase()+"\nVisual: "+v+"\nNarasi: "+ps.join(" "));
     beats.push({s:T,e:T+d,v:v});T+=d;
   });
-  var SH=["wide establishing shot","medium shot with subtle handheld sway","close-up on face and hands","over-the-shoulder shot","slow push-in","detail insert shot"],N=Math.ceil(D/8),clips=[];
+  var SH=["wide establishing shot","medium shot with subtle handheld sway","close-up on face and hands","over-the-shoulder shot","slow push-in","detail insert shot"],N=Math.ceil(D/10),clips=[];
   for(var i=0;i<N;i++){
-    var cs=i*8,ce=Math.min(D,cs+8),mid=(cs+ce)/2;
+    var cs=i*10,ce=Math.min(D,cs+10),mid=(cs+ce)/2;
     var b=beats.filter(function(x){return mid>=x.s&&mid<x.e})[0]||beats[beats.length-1];
     var nar=sents.filter(function(x){return x.at>=cs&&x.at<ce}).map(function(x){return x.txt}).join(" ");
     clips.push("CLIP "+(i+1)+"/"+N+" ("+mm(cs)+"-"+mm(ce)+", "+(ce-cs)+" seconds)\n"+SH[i%6]+": "+b.v+". "+(i?"Continue seamlessly from the previous clip with matching lighting and wardrobe. ":"")+"Same character throughout ("+c+"), consistent face, hair and outfit"+(PH?", matching the uploaded reference image":"")+". Style: "+S.d+". Mood: "+G.mood+". Camera: "+S.cam+". Lighting: "+S.lit+". Aspect ratio "+f.ar+". Natural unstaged realism, authentic micro-expressions, smooth physically-accurate motion, no stiff posing, no watermark, no on-screen text."+(nar?"\nIndonesian voiceover for this clip: \""+nar+"\"":"\nAmbient sound and soft music, no dialogue."));
@@ -522,7 +522,7 @@ function render4(R,note){
   var h='<div class="tabs"><button class="tab on" data-t="4">Script Cerita</button><button class="tab" data-t="5">Prompt Flow</button><button class="tab" data-t="6">Caption</button></div>';
   if(note)h+='<div class="hint" style="margin:-8px 0 12px">'+esc(note)+'</div>';
   h+='<div class="pn on" data-p="4">'+blk("Script Cerita ("+R.dur+" detik)",R.script,0)+'</div>';
-  h+='<div class="pn" data-p="5"><div class="tip">Google Flow membuat klip sekitar 8 detik. Buat satu klip per prompt secara berurutan, lalu sambung di editor video. Gunakan gambar tokoh yang sama sebagai referensi agar wajah dan pakaian konsisten.</div>'+blk("Semua Prompt ("+R.clips.length+" klip, salin sekaligus)",R.clips.join("\n\n"),0)+R.clips.map(function(c,i){return blk("Klip "+(i+1),c,i+1)}).join("")+'</div>';
+  h+='<div class="pn" data-p="5"><div class="tip">Google Flow membuat klip sekitar 10 detik. Buat satu klip per prompt secara berurutan, lalu sambung di editor video. Gunakan gambar tokoh yang sama sebagai referensi agar wajah dan pakaian konsisten.</div>'+blk("Semua Prompt ("+R.clips.length+" klip, salin sekaligus)",R.clips.join("\n\n"),0)+R.clips.map(function(c,i){return blk("Klip "+(i+1),c,i+1)}).join("")+'</div>';
   h+='<div class="pn" data-p="6">'+capBlocks(R.cap)+'</div>';
   $("out").innerHTML=h;addVid(R);
 }
@@ -540,8 +540,8 @@ function mkAudio(){
   var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
   try{
     var ac=new AC(),d=ac.createMediaStreamDestination(),g=ac.createGain(),n=ac.currentTime;
-    g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.1,n+1);g.gain.setTargetAtTime(.0001,n+7,.3);g.connect(d);
-    [[261.63,349.23],[329.63,440],[392,523.25]].forEach(function(q){var o=ac.createOscillator();o.type="sine";o.frequency.setValueAtTime(q[0],n);o.frequency.setValueAtTime(q[1],n+4);o.connect(g);o.start();o.stop(n+8.5)});
+    g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.1,n+1);g.gain.setTargetAtTime(.0001,n+9,.3);g.connect(d);
+    [[261.63,349.23],[329.63,440],[392,523.25]].forEach(function(q){var o=ac.createOscillator();o.type="sine";o.frequency.setValueAtTime(q[0],n);o.frequency.setValueAtTime(q[1],n+5);o.connect(g);o.start();o.stop(n+10.5)});
     if(ac.resume)ac.resume();
     return{ac:ac,dest:d};
   }catch(e){return null}
@@ -595,7 +595,7 @@ function vidRender(R){
   var run=function(img){
     if(my!==VT||!$("vp"))return;
     var cv=document.createElement("canvas");cv.width=W;cv.height=H;
-    var x=cv.getContext("2d"),T=vidTexts(R,f),P=(M===4?GP[f.stg]:SP[f.sty])||SP.pixar,dark=M!==4&&f.sty==="mini",dur=8000,ch=[],au=$("vmu").checked?mkAudio():null,rec;
+    var x=cv.getContext("2d"),T=vidTexts(R,f),P=(M===4?GP[f.stg]:SP[f.sty])||SP.pixar,dark=M!==4&&f.sty==="mini",dur=10000,ch=[],au=$("vmu").checked?mkAudio():null,rec;
     try{
       var cs=cv.captureStream(30);
       if(au)au.dest.stream.getAudioTracks().forEach(function(t){cs.addTrack(t)});
