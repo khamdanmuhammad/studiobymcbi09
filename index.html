@@ -21,6 +21,7 @@ h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;letter-spacing:-.02em;mar
 .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
 .sec{display:flex;align-items:center;gap:10px;font-size:.98rem;margin:24px 0 2px}
 .sec:first-child{margin-top:0}
+body[data-m="4"] .hd1,body[data-m="5"] .hd1,body[data-m="4"] .g7,body[data-m="5"] .g7{display:none}
 .sec b{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:.8rem;flex:none}
 label{display:block;font-size:.84rem;font-weight:600;margin:14px 0 6px;color:#334155}
 input,select{width:100%;min-height:46px;padding:10px 14px;font:inherit;font-size:16px;color:var(--tx);background:#F8FAFC;border:1px solid var(--bd);border-radius:12px;transition:all .2s ease}
@@ -154,11 +155,11 @@ input[type=range]{padding:0;accent-color:#4F46E5;min-height:28px;background:tran
 <div class="wrap">
 <nav class="nav" id="nav"><div class="nt">Menu</div><button class="nv on" data-m="1" type="button">Produk Digital</button><button class="nv" data-m="2" type="button">Produk Fisik</button><button class="nv" data-m="3" type="button">Storyboard</button><button class="nv" data-m="4" type="button">Cerita Video</button><button class="nv" data-m="5" type="button">Riset Produk</button><button class="nv" data-m="6" type="button">Studio Video Flow</button></nav>
 <section class="card side">
-  <h2 class="sec"><b>1</b>Info Produk</h2>
+  <h2 class="sec hd1"><b>1</b>Info Produk</h2>
   <div class="g1"><label for="url">Link Produk (opsional)</label>
   <input id="url" type="url" placeholder="https://toko.com/nama-produk-anda"></div>
-  <label for="nm">Nama / Judul Produk (opsional)</label>
-  <input id="nm" type="text" placeholder="Contoh: Ebook Resep MPASI Bayi">
+  <div class="g7"><label for="nm">Nama / Judul Produk (opsional)</label>
+  <input id="nm" type="text" placeholder="Contoh: Ebook Resep MPASI Bayi"></div>
   <div class="g5"><label>Foto Produk <span style="font-weight:400;color:#64748B">(disarankan)</span></label>
   <input type="file" id="file" accept="image/*" hidden>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Unggah foto produk">
@@ -216,15 +217,16 @@ input[type=range]{padding:0;accent-color:#4F46E5;min-height:28px;background:tran
     <label for="stt">Ide / Tema Cerita</label><input id="stt" type="text" placeholder="Contoh: Perjuangan ibu muda membangun usaha kue">
     <label for="stg">Genre Cerita</label><select id="stg"><option value="insp">Inspiratif</option><option value="edu">Edukasi</option><option value="humor">Humor</option><option value="fam">Drama Keluarga</option><option value="mys">Misteri</option><option value="kid">Dongeng Anak</option><option value="soft">Soft-sell Produk</option></select>
     <label for="stc">Tokoh Utama (opsional)</label><input id="stc" type="text" placeholder="Contoh: Rani, ibu muda 28 tahun">
+    <label for="stp">Produk yang Disisipkan (opsional)</label><input id="stp" type="text" placeholder="Untuk genre Soft-sell">
     <label for="std">Durasi Cerita: <b id="stdv">90 detik</b></label><input id="std" type="range" min="60" max="180" step="15" value="90">
-    <div class="hint">Minimal 60 detik, maksimal 3 menit. Prompt dibuat per klip 10 detik untuk Google Flow. Isi Nama Produk di atas bila ingin menyisipkan produk (genre Soft-sell).</div>
+    <div class="hint">Minimal 60 detik, maksimal 3 menit. Prompt dibuat per klip 10 detik untuk Google Flow. Isi Produk yang Disisipkan bila memakai genre Soft-sell.</div>
     <button type="button" id="str" style="width:100%;margin-top:10px">Riset Ide &amp; Judul Cerita (Gemini)</button><div id="sti"></div>
   </div>
   <div class="mo5"><h2 class="sec"><b>4</b>Riset Produk</h2>
     <label for="rj">Jenis Produk</label><select id="rj"><option value="digital">Produk Digital</option><option value="fisik">Produk Fisik</option></select>
-    <label for="rk">Niche / Kata Kunci</label><input id="rk" type="text" placeholder="Contoh: skincare kulit berminyak, template meal plan">
-    <label for="rf">Fokus Riset</label><select id="rf"><option value="semua">Lengkap (ide, kompetitor, angle iklan)</option><option value="ide">Ide produk laris</option><option value="komp">Kompetitor, harga, dan celah pasar</option><option value="angle">Angle iklan dan hook</option></select>
-    <div class="hint">Riset memakai Gemini gratis lewat API key di Mode AI Eksternal. Tanpa API key, aplikasi memberi kerangka riset Mode Bawaan.</div>
+    <label for="rk">Niche / Kata Kunci (opsional, kosong = otomatis)</label><input id="rk" type="text" placeholder="Contoh: skincare kulit berminyak, template meal plan">
+    <select id="rf" hidden><option value="semua">Lengkap (ide, kompetitor, angle iklan)</option><option value="ide">Ide produk laris</option><option value="komp">Kompetitor, harga, dan celah pasar</option><option value="angle">Angle iklan dan hook</option></select>
+    <div class="hint">Pilih jenis produk lalu klik Generate. Aplikasi mencari produk yang sedang viral dan laris, dan niche serta target pembeli ditentukan otomatis per produk. Pencarian tren memakai Gemini gratis lewat API key di Mode AI Eksternal. Audiens dan niche boleh dikosongkan.</div>
   </div>
   <div class="mo6"><h2 class="sec"><b>4</b>Studio Video Flow</h2>
     <label for="fs">Sumber Prompt</label><select id="fs"><option value="4">Cerita Video (klip 10 detik)</option><option value="1">Produk Digital (3 adegan)</option><option value="2">Produk Fisik (3 adegan)</option><option value="3">Storyboard (kolase lalu video)</option></select>
@@ -286,7 +288,7 @@ function slugWords(u){
 }
 function gather(){
   var ar=document.querySelector('input[name="ar"]:checked');
-  return{url:$("url").value.trim(),nm:$("nm").value.trim(),cat:$("cat").value,aud:$("aud").value.trim(),sty:(document.querySelector('input[name="sty"]:checked')||{value:"pixar"}).value,ar:ar?ar.value:"9:16",adt:$("adt").value,thm:$("thm").value,mood:$("mood").value,m:M,stt:$("stt").value.trim(),stg:$("stg").value,stc:$("stc").value.trim(),std:+$("std").value,rj:$("rj").value,rk:$("rk").value.trim(),rf:$("rf").value,fs:$("fs").value,fq:$("fq").value.trim()};
+  return{url:$("url").value.trim(),nm:$("nm").value.trim(),cat:$("cat").value,aud:$("aud").value.trim(),sty:(document.querySelector('input[name="sty"]:checked')||{value:"pixar"}).value,ar:ar?ar.value:"9:16",adt:$("adt").value,thm:$("thm").value,mood:$("mood").value,m:M,stt:$("stt").value.trim(),stg:$("stg").value,stc:$("stc").value.trim(),std:+$("std").value,stp:$("stp").value.trim(),rj:$("rj").value,rk:$("rk").value.trim(),rf:$("rf").value,fs:$("fs").value,fq:$("fq").value.trim()};
 }
 function local(f){
   if(f.m===6){
@@ -510,7 +512,7 @@ var BD=[
 function mm(x){x=Math.round(x);return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
 function story4(f){
   var G=GN[f.stg]||GN.insp,S=STY[f.sty]||STY.pixar,D=Math.max(60,Math.min(180,f.std||90));
-  var c=f.stc||"tokoh utama",t=f.stt,p=f.nm||"solusi sederhana";
+  var c=f.stc||"tokoh utama",t=f.stt,p=f.stp||"solusi sederhana";
   var rp=function(x){return x.replace(/\{h\}/g,G.hook).replace(/\{t2\}/g,G.twist).replace(/\{m\}/g,G.moral).replace(/\{c\}/g,c).replace(/\{t\}/g,t).replace(/\{p\}/g,p)};
   var T=0,beats=[],sents=[],lines=[];
   BD.forEach(function(b,i){
@@ -711,22 +713,54 @@ function gtry(key,prompt){
   return gcall(key,"gemini-2.5-flash",prompt,true).catch(function(){return gcall(key,"gemini-2.5-flash",prompt,false)}).catch(function(){return gcall(key,"gemini-2.0-flash",prompt,false)});
 }
 function rai(f,key){
-  var d=f.rj!=="fisik",fk={semua:"ide produk, kompetitor dan harga, serta angle iklan",ide:"ide produk yang berpotensi laris",komp:"analisis kompetitor, kisaran harga, dan celah pasar",angle:"angle iklan, hook, dan alasan beli"}[f.rf]||"riset lengkap";
-  var pr="Kamu analis riset pasar e-commerce Indonesia. Lakukan riset "+(d?"produk digital":"produk fisik")+" untuk niche atau kata kunci: \""+f.rk+"\""+(f.aud?", target pasar: "+f.aud:"")+(f.nm?", produk acuan: "+f.nm:"")+". Fokus: "+fk+". Pakai data terkini bila tersedia dan jujur menyebut bila angka hanya perkiraan. Jawab bahasa Indonesia, teks polos tanpa tabel dan tanpa simbol markdown, dengan bagian bernomor: 1) Ringkasan peluang, 2) 5 ide produk spesifik beserta alasannya, 3) Kompetitor dan kisaran harga, 4) Target pembeli dan masalah utama, 5) 5 angle iklan dan hook video pendek, 6) Risiko yang perlu dicek, 7) Langkah validasi cepat. Ringkas dan praktis.";
-  return gtry(key,pr).then(function(t){return{txt:t.replace(/\*\*/g,"")}});
+  var d=f.rj!=="fisik",tgl=new Date().toLocaleDateString("id-ID");
+  var pr="Kamu analis tren e-commerce Indonesia. Tanggal hari ini "+tgl+". Cari lewat pencarian web "+(d?"produk digital":"produk fisik")+" yang SEDANG viral dan laris di Indonesia saat ini (TikTok Shop, Shopee, Tokopedia, Instagram"+(d?", marketplace produk digital":"")+")."+(f.rk?" Fokus pada niche: "+f.rk+".":"")+(f.aud?" Target pasar yang diinginkan: "+f.aud+".":"")+" Niche dan target pembeli HARUS kamu tentukan sendiri secara spesifik untuk setiap produk (usia, profesi, masalah utama). Kembalikan HANYA JSON array berisi 6 objek dengan kunci: produk, kategori, niche, target, alasan (maks 20 kata mengapa sedang viral atau laris, jujur jika perkiraan), harga (kisaran rupiah, perkiraan), hook (satu kalimat untuk video pendek). Nilai kategori harus salah satu dari: "+(d?"ebook, worksheet, template, app, kelas, game, lain":"fashion, beauty, food, gadget, home, fisik")+". Tanpa markdown.";
+  return gtry(key,pr).then(function(t){
+    var a=JSON.parse(t.slice(t.indexOf("["),t.lastIndexOf("]")+1)).filter(function(x){return x&&x.produk}).slice(0,8).map(function(x){return{produk:String(x.produk),kategori:String(x.kategori||""),niche:String(x.niche||""),target:String(x.target||""),alasan:String(x.alasan||""),harga:String(x.harga||""),hook:String(x.hook||""),jenis:d?"digital":"fisik"}});
+    if(!a.length)throw 0;
+    return{items:a};
+  });
 }
 function risetLocal(f){
-  var k=f.rk,d=f.rj!=="fisik",aud=f.aud||"calon pembeli online",li=function(a){return a.map(function(x){return "- "+x}).join("\n")};
-  var ide=d?["Template siap pakai untuk "+k,"Panduan langkah demi langkah "+k,"Checklist dan worksheet "+k,"Mini kelas video "+k,"Paket bundling "+k+" dengan bonus"]:["Paket hemat "+k,"Varian ukuran, rasa, atau warna untuk "+k,"Bundling hadiah "+k,"Produk pelengkap untuk "+k,"Versi premium "+k];
-  var hk=["Kamu juga kesulitan soal "+k+"? Lihat ini.","Kesalahan umum soal "+k+" yang jarang disadari","Cara paling simpel untuk "+k+" tanpa ribet","Sebelum beli apa pun soal "+k+", tonton ini","Yang bikin "+k+" ini beda dari yang lain"];
-  return{txt:"RISET "+(d?"PRODUK DIGITAL":"PRODUK FISIK")+": "+k+"\nTarget pasar: "+aud+"\n(Mode Bawaan: kerangka riset tanpa data tren langsung. Isi API key Gemini untuk riset berbasis data terkini.)\n\n1) Ringkasan peluang\nPeluang terbesar ada di niche yang spesifik, masalah pembeli yang jelas, dan penawaran yang mudah dipahami dalam satu kalimat.\n\n2) Ide produk\n"+li(ide)+"\n\n3) Kompetitor dan harga\n- Catat 5 penjual teratas untuk kata kunci \""+k+"\" di marketplace atau media sosial.\n- Bandingkan harga, isi paket, ulasan, dan keluhan pembeli.\n- Cari celah: apa yang belum ditawarkan pesaing?\n\n4) Target pembeli\n"+aud+" dengan masalah utama seputar "+k+". Catat 3 keluhan mereka dengan bahasa mereka sendiri dari komentar dan ulasan.\n\n5) Angle iklan dan hook\n"+li(hk)+"\n\n6) Risiko yang perlu dicek\n- Banyak pesaing dengan harga sangat murah.\n"+(d?"- Produk digital mudah ditiru, bangun nilai tambah dan bonus.":"- Biaya stok, ongkir, dan retur.")+"\n- Pastikan klaim produk jujur dan bisa dibuktikan.\n\n7) Langkah validasi cepat\n- Buat 1 postingan atau video uji dengan salah satu hook.\n- Ukur komentar, simpan, dan klik link.\n- "+(d?"Tawarkan pre-order sebelum produk selesai.":"Uji dengan stok kecil atau pre-order.")+"\n- Lanjutkan hanya jika ada minat nyata."};
+  var d=f.rj!=="fisik",al="Kategori dengan permintaan stabil (bukan data tren langsung)",hg="Cek harga di marketplace";
+  var D=[["Template konten sosmed siap edit","template","Konten kreator dan UMKM","Pemilik usaha kecil dan admin sosmed yang kehabisan ide konten","Bikin konten sebulan penuh dalam satu jam","Rp19rb-79rb (perkiraan)"],
+  ["Meal plan mingguan hemat","ebook","Masak hemat dan hidup sehat","Ibu rumah tangga dan pekerja kantoran yang ingin hemat belanja","Menu seminggu tanpa bingung dan tanpa boros","Rp15rb-49rb (perkiraan)"],
+  ["Worksheet calistung anak","worksheet","Edukasi anak usia dini","Orang tua dengan anak usia 4-7 tahun","Anak anteng belajar tanpa dipaksa","Rp10rb-39rb (perkiraan)"],
+  ["Kelas video skill AI untuk pemula","kelas","Produktivitas dengan AI","Mahasiswa dan karyawan yang ingin kerja lebih cepat","Kerjaan sehari selesai dalam setengah jam","Rp49rb-199rb (perkiraan)"],
+  ["Web tool pembuat caption dan hook","app","Alat bantu content creator","Affiliate dan seller online pemula","Caption jadi dalam hitungan detik","Rp29rb-99rb (perkiraan)"],
+  ["Game puzzle edukasi anak","game","Hiburan edukatif","Anak 5-10 tahun dan orang tuanya","Main seru tapi tetap belajar","Rp9rb-49rb (perkiraan)"]];
+  var Y=[["Serum atau sunscreen harian","beauty","Perawatan kulit harian","Wanita 18-35 tahun dengan kulit kusam atau berminyak","Kulit terasa lebih nyaman dipakai tiap hari"],
+  ["Camilan sehat atau frozen food praktis","food","Makanan praktis dan sehat","Pekerja sibuk dan anak kos yang mau makan enak tanpa ribet","Enak, praktis, siap dalam 5 menit"],
+  ["Kaos atau hijab basic nyaman","fashion","Fashion basic harian","Wanita 20-35 tahun yang butuh outfit simpel dan nyaman","Satu item, banyak gaya"],
+  ["Tripod mini atau earphone nirkabel","gadget","Perlengkapan kreator konten","Kreator pemula dan pelajar yang mulai bikin video","Video rapi tanpa alat mahal"],
+  ["Organizer rumah dan dapur","home","Rumah rapi minimalis","Ibu rumah tangga dan penghuni apartemen kecil","Rumah rapi tanpa renovasi"],
+  ["Botol minum atau tumbler estetik","fisik","Gaya hidup sehat","Pelajar dan pekerja kantoran yang ingin rajin minum air","Minum air jadi kebiasaan yang menyenangkan"]];
+  var it=d?D.map(function(x){return{produk:x[0],kategori:x[1],niche:x[2],target:x[3],alasan:al,harga:x[5],hook:x[4],jenis:"digital"}}):Y.map(function(x){return{produk:x[0],kategori:x[1],niche:x[2],target:x[3],alasan:al,harga:hg,hook:x[4],jenis:"fisik"}});
+  if(f.rk)it.unshift({produk:f.rk,kategori:d?"lain":"fisik",niche:f.rk,target:f.aud||"Tentukan setelah riset pasar",alasan:"Niche pilihan Anda",harga:hg,hook:"Kenalan sama "+f.rk,jenis:d?"digital":"fisik"});
+  return{items:it,local:true};
 }
 function render5(R,note){
   copies=[];
   var h=note?'<div class="hint" style="margin-bottom:10px">'+esc(note)+'</div>':"";
-  h+=blk("Hasil Riset Produk",R.txt,0)+'<div class="tip"><b>Langkah berikutnya:</b> pilih satu ide, lalu buat aset iklannya di menu Produk Digital atau Produk Fisik.</div>';
+  if(R.items){
+    if(R.local)h+='<div class="tip">Mode Bawaan: daftar kategori dengan permintaan stabil, <b>bukan data viral real-time</b>. Isi API key Gemini di Mode AI Eksternal untuk riset produk yang sedang viral dan laris saat ini.</div>';
+    R.items.forEach(function(x,i){
+      var t="Niche: "+x.niche+"\nTarget: "+x.target+"\nAlasan: "+x.alasan+"\nPerkiraan harga: "+x.harga+"\nHook video: "+x.hook;
+      h+='<div class="blk"><div class="bh"><b><em class="bd">'+(i+1)+'</em>'+esc(x.produk)+'</b><span class="ba">'+cb(x.produk+"\n"+t)+'<button type="button" data-r="'+i+'">Buat Iklan</button></span></div><div class="txt">'+esc(t)+'</div></div>';
+    });
+    h+='<div class="tip"><b>Buat Iklan</b> memuat nama produk, target, dan kategori ke menu Produk Digital atau Produk Fisik. Tinggal klik Generate di sana.</div>';
+  }else h+=blk("Hasil Riset Produk",R.txt||"",0);
   $("out").innerHTML=h;
 }
+$("out").addEventListener("click",function(e){
+  var b=e.target.closest("[data-r]");if(!b||M!==5)return;
+  var R=LAST[5],it=R&&R.items&&R.items[+b.getAttribute("data-r")];if(!it)return;
+  var dg=it.jenis!=="fisik";setMenu(dg?1:2);
+  $("nm").value=it.produk;$("aud").value=it.target;$("url").value="";
+  var c=$("cat");if([].some.call(c.options,function(o){return o.value===it.kategori}))c.value=it.kategori;
+  toast("Data produk dimuat ke menu "+(dg?"Produk Digital":"Produk Fisik")+". Klik Generate.");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
 var IDEAS=[];
 function ideaLocal(f){
   var k=f.stt||f.aud||"kehidupan sehari-hari";
@@ -837,7 +871,7 @@ $("out").addEventListener("click",function(e){
   [].forEach.call($("out").querySelectorAll(".pn"),function(p){p.classList.toggle("on",p.getAttribute("data-p")===n)});
 });
 function fill(f){
-  $("fs").value=f.fs||"4";$("fq").value=f.fq||"";$("rj").value=f.rj||"digital";$("rk").value=f.rk||"";$("rf").value=f.rf||"semua";$("stt").value=f.stt||"";$("stg").value=f.stg||"insp";$("stc").value=f.stc||"";$("std").value=f.std||90;$("stdv").textContent=$("std").value+" detik";
+  $("fs").value=f.fs||"4";$("fq").value=f.fq||"";$("rj").value=f.rj||"digital";$("rk").value=f.rk||"";$("rf").value=f.rf||"semua";$("stp").value=f.stp||"";$("stt").value=f.stt||"";$("stg").value=f.stg||"insp";$("stc").value=f.stc||"";$("std").value=f.std||90;$("stdv").textContent=$("std").value+" detik";
   $("url").value=f.url||"";$("nm").value=f.nm||"";$("cat").value=f.cat;$("adt").value=f.adt||"ugc_demo";$("thm").value=f.thm||"studio";$("mood").value=f.mood||"pastel";$("aud").value=f.aud||"";[].forEach.call(document.querySelectorAll('input[name="sty"]'),function(r){r.checked=r.value===f.sty});
   [].forEach.call(document.querySelectorAll('input[name="ar"]'),function(r){r.checked=r.value===f.ar});
 }
@@ -862,7 +896,7 @@ $("hist").addEventListener("click",function(e){
 });
 $("go").addEventListener("click",function(){
   var f=gather();
-  if(M===6?!($("fq").value.trim()||LAST[+$("fs").value]):M===5?!f.rk:M===4?!f.stt:(!f.url&&!f.nm)){toast(M===6?"Isi nama produk atau tema cerita dulu":M===5?"Isi niche atau kata kunci riset dulu":M===4?"Isi ide atau tema cerita dulu":"Isi link produk atau nama produk dulu");$(M===6?"fq":M===5?"rk":M===4?"stt":"url").focus();return}
+  if(M===6?!($("fq").value.trim()||LAST[+$("fs").value]):M===5?false:M===4?!f.stt:(!f.url&&!f.nm)){toast(M===6?"Isi nama produk atau tema cerita dulu":M===5?"Isi niche atau kata kunci riset dulu":M===4?"Isi ide atau tema cerita dulu":"Isi link produk atau nama produk dulu");$(M===6?"fq":M===5?"rk":M===4?"stt":"url").focus();return}
   var key=$("key").value.trim();
   try{localStorage.setItem(("winme_key_"+CUR),key)}catch(e){}
   var btn=$("go");$("out").innerHTML=SK;btn.disabled=true;btn.classList.add("ld");$("gt").textContent="Sedang membuat...";
